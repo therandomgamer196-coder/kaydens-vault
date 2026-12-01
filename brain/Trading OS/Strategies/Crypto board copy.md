@@ -3,7 +3,7 @@ tags: [trading, strategy]
 type: strategy
 mode: real
 created: 2026-10-21
-updated: 2026-11-24
+updated: 2026-12-01
 summary: The real crypto trader copies paper BOARD trades opened by the crypto monitor in the last 75 minutes. First-ta
 related: ["[[Strategy scorecard]]", "[[ZERO trading agent]]"]
 ---
@@ -20,7 +20,7 @@ Board 2026-10-21 (after fees): PEPE oversold 78.9% of 38, BONK oversold 75.0% of
 
 ## Live record
 <!-- live:start -->
-As of 2026-11-24 23:41 ET: 0 real trades, 0 wins, net $0.00, no real trade date yet. On 2026-11-24 the BONK (75% of 40), ADA (68.3% of 41) and ETH (64.5% of 31) oversold board setups fired (paper longs opened 9:46 PM ET); the real copies were skipped at 9:53 and 10:53 PM because the bot account is unfunded ($0.13 buying power, $2.00 minimum). Paper board record: 3 closed, 0 wins, −$1.78 after fees (last closes 2026-11-21, ADA −$0.66 and ETH −$0.49, stops hit); n=3, too few to judge.
+As of 2026-12-01 14:42 ET: 0 real trades, 0 wins, net $0.00, no real trade date yet (bot account ••3001 unfunded, $0.13 buying power). Paper board record: 5 closed, 2 wins, −$1.04 after fees (last closes 2026-11-27: ADA +$0.46 and ETH +$0.29, targets hit); BONK from 2026-11-24 still open. n=5, too few to judge.
 <!-- live:end -->
 
 ## Notes

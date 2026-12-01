@@ -3,7 +3,7 @@ tags: [trading, strategy]
 type: strategy
 mode: alerts
 created: 2026-10-21
-updated: 2026-10-27
+updated: 2026-12-01
 summary: The 5-minute engine finds setups that win on unseen data (70/30 split). Auto trading is OFF, so it only create
 related: ["[[Strategy scorecard]]", "[[ZERO trading agent]]"]
 ---
@@ -20,7 +20,7 @@ The 5-minute engine finds setups that win on unseen data (70/30 split). Auto tra
 
 ## Live record
 <!-- live:start -->
-As of 2026-10-27 17:42 ET: 0 real trades (Auto OFF). 4 proven setups at 4:48 PM, none firing; 4 managed Robinhood alerts (MXL price crosses 5m EMA21 added).
+As of 2026-12-01 14:42 ET: 0 real trades (Auto OFF). 3 proven setups at 1:48 PM (RKLB ORB, SLS sweep-reclaim, SNAP ORB), none firing; 3 managed Robinhood alerts.
 <!-- live:end -->
 
 ## Notes
