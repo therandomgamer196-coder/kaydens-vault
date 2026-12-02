@@ -3,13 +3,38 @@ tags: [trading, daily-desk]
 type: note
 created: 2026-12-02
 updated: 2026-12-02
-summary: No real trades (bot account ••3001 unfunded, $0.13 buying power). BONK board and Lab MU paper still open (MU about +20.9%). Lab champions 7→8→8→6→5→6→6→6→6→6→7; forward record 23 trades, −4.56%/trade. Research (idea only): heavy-volume dips, Finviz screens, Apify income, pre-holiday effect, short-term momentum, equity-curve filters, overnight-gap source of the dip edge, Finviz parser bug, Envato income, turn-of-month, Bollinger dips. Problems: Lab vault pushes 403, 3D brain builder still missing, Market Brief usage-limit failure.
+summary: No real trades (bot account ••3001 unfunded, $0.13 buying power). BONK board and Lab MU paper still open (MU about +21.6%). Lab champions 7→8→8→6→5→6→6→6→6→6→7→8→8→9; forward record 23 trades, −4.56%/trade. Research (idea only): heavy-volume dips, Finviz screens, Apify income, pre-holiday effect, short-term momentum, equity-curve filters, overnight-gap source of the dip edge, Finviz parser bug, Envato income, turn-of-month, Bollinger dips, Lab out-of-sample selection bias, position caps, liquidity and dips. Problems: Lab vault pushes 403, 3D brain builder still missing, Market Brief usage-limit failure and a run stuck pending since 7:53 AM.
 related: ["[[ZERO trading agent]]", "[[Trading OS change log]]", "[[Daily desk 2026-12-01]]"]
 ---
 
 # Daily desk 2026-12-02
 
 Part of [[ZERO trading agent]]. Written by the Scribe every 3 hours, newest first. Previous desk: [[Daily desk 2026-12-01]].
+
+## 14:41 ET
+
+Covers 11:41 AM to 2:41 PM ET.
+
+**Real trades:** none. Stock auto-trader ran at 11:51 AM, 12:51 and 1:50 PM: bot account ••3001 unfunded ($0.13 buying power, about $0.45 total incl. SOL dust), no open bot trades, no entries or exits, breaker untripped. GOOGL sweep still needs a dip under 278.30 (today's low 290.80); GOOGL 298.70 and MSFT 555.80 breakouts not close; all eight 4h EMA20s still under EMA50. Real crypto trader (11:52 AM, 12:52, 1:52 PM): no fresh board setup, 0 real crypto trades open.
+
+**Open paper positions:**
+- Crypto monitor board long: BONK from 2026-11-24 at 0.00000207 (stop 0.00000185315, target 0.00000228685, 10-day max ends about Dec 4).
+- Lab: MU RSI(3) dip from 2026-11-26 at 601.25, last 731.07 (about +21.6%), stop 549.66, target 876.38.
+
+**Board setups that fired:** none (board last refreshed 8:21 PM Dec 1, no decent setups). 5-minute scout: 6 → 7 → 7 proven setups, none firing, Auto OFF. Its Robinhood alerts: 11:48 AM added TXG below 56.535 and CDNA VWAP cross, removed MRNA and TSEM (6 active); 12:49 PM added MWH RSI(2)<20 and PBLS above 39.09, removed RKT (7 active); 1:48 PM added BB above 10.1795, removed TXG (7 active). Crypto scan: DOGE then WIF top-ranked (4h up); at noon BTC swept its 1h high (60,085.40) and closed back below, PEPE swept its 1h low (0.00000342) and closed back above; one DOGE setup at 11:45 AM was below fee break-even; no board hits.
+
+**Lab:** gen 2986 → 2992 → 2998 → 3004; champions passing out-of-sample 7 → 8 → 8 → 9; markets tested 113 → 117 → 122 → 124 (Finviz discovery 95 → 102). No new paper trades, no closes, no proposals. Forward record still 23 trades, −4.56%/trade (26% winners). 5 flaws flagged.
+
+**Research (all idea only):**
+- 12:29 PM: Flaw: the Lab's "out-of-sample" check is used to pick winners, so its promises inflate. Forward paper trades were promised +1.53%/trade and delivered −4.56% (n=23, t=−2.3); champions' unseen t-stats are only 0.48-1.55 after an estimated ~270,000 tries; 8 of 23 losses came from one correlated day (Nov 3, mostly bitcoin miners). Sources: [Bailey & López de Prado, SSRN 2460551](https://papers.ssrn.com/abstract=2460551), [Harvey & Liu, Backtesting](https://people.duke.edu/~charvey/Research/Published_Papers/P120_Backtesting.PDF), [NBER w20592](https://nber.org/papers/w20592).
+- 1:30 PM: Risk: cap open positions rather than sizing by volatility. On 107 Lab stocks (RSI(2)<15 dip rule, 20,632 signals), a max-5-open cap cut the worst day 4-8x and drawdown 4-7x at about the same edge per dollar; equal-risk sizing hurt dip rules. 9 variants tested. Sources: [Harvey et al. 2018, volatility targeting](https://people.duke.edu/~charvey/Research/Published_Papers/P135_The_impact_of.pdf), [Moreira & Muir, NBER w22208](https://www.nber.org/papers/w22208).
+- 2:30 PM: Liquidity doesn't sort Z.E.R.O's dips. Contrary to [Avramov, Chordia & Goyal 2006](https://ideas.repec.org/a/bla/jfinan/v61y2006i5p2365-2394.html), the most liquid third was best in 2016-23 (+0.19% vs −0.04%/trade); all thirds made about +1% on unseen 2024-Aug 2026; every group has lost since September (−2.04%/trade). 9 cells.
+
+**Problems seen:**
+- Lab vault pushes failed 3 more times (12:32, 1:30, 2:30 PM): 403, kaydens-vault is not in the Lab task's authorized repositories and add_repo is not available in its runs. Lab research and Ideas are only in the page database.
+- Jarvis Brain 3D still not rebuilt: `graphify-out/build_brain_data.py` is still missing from the vault, so the page database stays at 2026-10-22 (watchdog flagged it at 11:46 AM).
+- Daily Market Brief's 7:53 AM run still shows pending (about 7 hours); watchdog flagged it at 11:46 AM.
+- No scheduled-task, rule or script changes in this window; config/rules matches its snapshot.
 
 ## 11:41 ET
 
