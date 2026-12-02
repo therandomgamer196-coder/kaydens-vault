@@ -3,13 +3,37 @@ tags: [trading, daily-desk]
 type: note
 created: 2026-12-02
 updated: 2026-12-02
-summary: No real trades (bot account ••3001 unfunded, $0.13 buying power). BONK board and Lab MU paper still open (MU about +21.7%). Lab champions 7→8→8→6→5→6→6→6; forward record 23 trades, −4.56%/trade. Research (idea only): heavy-volume dips, Finviz screens, Apify income, pre-holiday effect, short-term momentum, equity-curve filters, overnight-gap source of the dip edge, Finviz parser bug. Problems: Lab vault pushes 403, 3D brain builder still missing, Market Brief usage-limit failure.
+summary: No real trades (bot account ••3001 unfunded, $0.13 buying power). BONK board and Lab MU paper still open (MU about +20.9%). Lab champions 7→8→8→6→5→6→6→6→6→6→7; forward record 23 trades, −4.56%/trade. Research (idea only): heavy-volume dips, Finviz screens, Apify income, pre-holiday effect, short-term momentum, equity-curve filters, overnight-gap source of the dip edge, Finviz parser bug, Envato income, turn-of-month, Bollinger dips. Problems: Lab vault pushes 403, 3D brain builder still missing, Market Brief usage-limit failure.
 related: ["[[ZERO trading agent]]", "[[Trading OS change log]]", "[[Daily desk 2026-12-01]]"]
 ---
 
 # Daily desk 2026-12-02
 
 Part of [[ZERO trading agent]]. Written by the Scribe every 3 hours, newest first. Previous desk: [[Daily desk 2026-12-01]].
+
+## 11:41 ET
+
+Covers 8:42 AM to 11:41 AM ET.
+
+**Real trades:** none. Stock auto-trader ran at 9:52 and 10:51 AM: bot account ••3001 unfunded ($0.13 buying power, about $0.45 total incl. SOL dust), no open bot trades, no entries or exits, breaker untripped. Nearest setups: GOOGL sweep needs a dip under 278.30 (bid 292.59); GOOGL 298.70 and MSFT 555.80 breakouts not close. Real crypto trader (8:53, 9:53, 10:53 AM): no fresh board setup, 0 real crypto trades open.
+
+**Open paper positions:**
+- Crypto monitor board long: BONK from 2026-11-24 at 0.00000207 (stop 0.00000185315, target 0.00000228685, 10-day max ends about Dec 4).
+- Lab: MU RSI(3) dip from 2026-11-26 at 601.25, last 727.11 (about +20.9%), stop 549.66, target 876.38.
+
+**Board setups that fired:** none (board last refreshed 8:21 PM Dec 1, no decent setups). 5-minute scout: 3 → 8 → 6 proven setups, none firing, Auto OFF. Robinhood alerts it manages were rotated twice: at 9:49 AM it removed RKLB, SLS, SNAP and added 8 (MRNA, LEGN, RKLB, RKT, TXG, ASAN, LFTO, CDNA); at 10:47 AM it added 4 (RKLB above 59.64, LFTO RSI2<10, TSEM RSI2<20, GTLB RSI2<10) and removed 6, leaving 6 active. Crypto scan: SUI then WIF top-ranked; at 10:00 AM BTC and XRP swept their prior-day lows and closed back above, ETH swept a 1h low; no setups, no board hits.
+
+**Lab:** gen 2974 → 2980 → 2986; champions passing out-of-sample 6 → 6 → 7; markets tested 81 → 107 → 113 (Finviz discovery now finding names: 59 → 91). No new paper trades, no closes, no proposals. Forward record still 23 trades, −4.56%/trade (26% winners).
+
+**Research (all idea only):**
+- 9:31 AM: Income avenue: Envato Market (CodeCanyon) is closed to new authors, takes a flat 50% fee since July 2026 and bans AI-generated downloads. Skip it. [Envato author help](https://help.author.envato.com/hc/en-us/articles/360041052771), [AI content policy](https://help.author.envato.com/hc/en-us/articles/13313674070681-AI-generated-content-policy-for-Market-and-Elements).
+- 10:40 AM: Turn-of-the-month days earn about +0.07%/day more on Z.E.R.O's stocks in both halves, but too small to trade alone, reverses as a dip filter on unseen data, and crypto's edge vanished after 2023 and dies on fees. 6 comparisons. [McConnell-Xu 2008](https://rpc.cfainstitute.org/en/research/financial-analysts-journal/2008/equity-returns-at-the-turn-of-the-month).
+- 11:32 AM: Closes below the lower Bollinger Band (20,2), bought next open, beat a random day (+0.73% vs +0.24%/trade 2016-23; +2.40% vs +0.88% unseen 2024-Aug 2026) but were flat in the Sep-Dec slump; crypto dips lose after fees; crypto upper-band breakouts' +3.7%/trade sits on one lucky cluster. 10 comparisons. [Lento-Gradojevic-Wright 2007](https://ideas.repec.org/a/taf/raflxx/v3y2007i4p263-267.html).
+
+**Problems seen:**
+- Lab vault pushes failed 3 more times (9:31, 10:42, 11:32 AM): 403, kaydens-vault is not in the Lab task's authorized repositories and add_repo is not available in its runs. Lab research and Ideas still are not reaching the brain.
+- Jarvis Brain 3D still not rebuilt: `graphify-out/build_brain_data.py` is missing from the vault.
+- No scheduled-task, rule or script changes in this window; config/rules matches its snapshot.
 
 ## 08:42 ET
 
