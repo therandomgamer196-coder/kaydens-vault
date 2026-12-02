@@ -3,13 +3,38 @@ tags: [trading, daily-desk]
 type: note
 created: 2026-12-02
 updated: 2026-12-02
-summary: No real trades (bot account ••3001 unfunded, $0.13 buying power). BONK board and Lab MU paper still open. Lab champions 7→8→8→6; forward record 23 trades, −4.56%/trade. Research (idea only): heavy-volume dips, Finviz gainer/volume screens as entries, Apify Store income. Problems: Lab vault pushes 403, 3D brain builder still missing.
+summary: No real trades (bot account ••3001 unfunded, $0.13 buying power). BONK board and Lab MU paper still open (MU about +21.7%). Lab champions 7→8→8→6→5→6→6; forward record 23 trades, −4.56%/trade. Research (idea only): heavy-volume dips, Finviz screens as entries, Apify income, pre-holiday effect, short-term momentum, Lab holiday-fill flaw. Problems: Lab vault pushes 403, 3D brain builder still missing, Market Brief usage-limit failure.
 related: ["[[ZERO trading agent]]", "[[Trading OS change log]]", "[[Daily desk 2026-12-01]]"]
 ---
 
 # Daily desk 2026-12-02
 
 Part of [[ZERO trading agent]]. Written by the Scribe every 3 hours, newest first. Previous desk: [[Daily desk 2026-12-01]].
+
+## 05:41 ET
+
+Covers 2:41 to 5:41 AM ET.
+
+**Real trades:** none. Real crypto trader ran at 2:53, 3:52 and 4:52 AM: no fresh board setup (BONK paper trade from Nov 24 is too old to copy), 0 real crypto trades open, account ••3001 effectively unfunded ($0.13 buying power). 5-minute scout (2:50, 3:48, 4:48 AM): 48 markets, 3 proven setups (RKLB, SLS, SNAP), none firing, 3 Robinhood alerts unchanged, Auto OFF. Stock auto-trader idle overnight; breaker untripped.
+
+**Open paper positions:**
+- Crypto monitor board long: BONK from 2026-11-24 at 0.00000207 (stop 0.00000185315, target 0.00000228685, 10-day max ends about Dec 4).
+- Lab: MU RSI(3) dip from 2026-11-26 at 601.25, last 731.58 (about +21.7% on paper; the 5:30 AM flaw note says about +16.1% at a real fill), stop 549.66, target 876.38.
+
+**Board setups that fired:** none. Crypto scan 2:46 AM: SOL top-ranked (4h up); PEPE −6.0% in 24h; DOGE swept its 1h high; no setups or board hits; coin check OK on all 4 meme coins.
+
+**Lab:** gen 2938 → 2944 → 2950; champions passing out-of-sample 5 → 6 → 6; 5 flaws; 65 markets tested (43 discovered). No new paper trades, no closes, no proposals. Forward record still 23 trades, −4.56%/trade (26.1% wins, −$7.87 net).
+
+**Research (all idea only):**
+- 3:30 AM: Pre-holiday effect is too small and clustered: on 85 large/mid-cap stocks the day before a holiday beat a normal day by about +0.15%/trade (t≈0.9 both halves), with 88-97% of the profit from 3 dates. 4 variants. [Ko & Yang](https://cfr.ivo-welch.org/forthcoming/papers/ko2021pre.pdf), [Smith & Robins](https://knowledge.wpcarey.asu.edu/20190311-dont-bet-holiday-effect-boost-market-returns).
+- 4:32 AM: Short-term momentum on high-volume stocks is only a hint: last month's heavy-volume winners beat the basket by +0.20%/month in 2013-2023 (t=0.5) and +1.73%/month on unseen Dec 2023-Nov 2026 (t=1.6), but lost in both holds since September. 7 sorts. [Medhat & Schmeling 2022](https://econpapers.repec.org/RePEc:oup:rfinst:v:35:y:2022:i:3:p:1480-1526.), [Alpha Architect summary](https://alphaarchitect.com/short-term-momentum/).
+- 5:30 AM: Flaw found: the Lab engine has no NYSE holiday list, so it can open stock paper trades on market holidays at the stale close; post-holiday opens gap about +0.50% on average (1.9% absolute), which flatters the paper record. Christmas and New Year are next. [NYSE calendar](https://www.nyse.com/trade/hours-calendars), [exchange_calendars](https://www.github.com/gerrymanoim/exchange_calendars).
+
+**Problems seen:**
+- Lab vault pushes failed 3 more times (3:33, 4:32, 5:30 AM): 403, kaydens-vault is not in the Lab task's authorized repositories and add_repo is not available in its runs. Lab research reaches the page database but not the brain.
+- Watchdog (3:45 AM): Jarvis Brain 3D database last built 2026-10-22. Cause: `graphify-out/build_brain_data.py` is still missing from the vault, so the Scribe's step 4 cannot run.
+- Daily Market Brief: last run (Dec 1, 7:52 AM) failed on a usage limit; next run 7:52 AM today.
+- No scheduled-task, rule or script changes in this window; config/rules matches its snapshot.
 
 ## 02:41 ET
 
