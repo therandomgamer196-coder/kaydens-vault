@@ -3,7 +3,7 @@ tags: [trading, daily-desk]
 type: note
 created: 2026-12-01
 updated: 2026-12-01
-summary: No real trades (bot account ••3001 unfunded, $0.13 buying power). Paper ADA and ETH board longs closed at target (hit Nov 27, booked today after a monitoring gap); Lab CLS dip closed +26.08% (booked 4 trading days late). Trinity paper NQ short stopped out −1R. Lab champions 9→11→9→10→8→9; forward record 23 trades, −4.56%/trade. Research (idea only): dip-buy edges decay ~70%, ConnorsRSI shrinks ~15x, late paper entries lost 16 of 16, 30 trades can only prove edges ≥ ~4%, 5m ORB unproven on Z.E.R.O stocks. Problems: board stale since Nov 25, Lab vault pushes 403, usage-limit failures, 3D brain builder missing.
+summary: No real trades (bot account ••3001 unfunded, $0.13 buying power). Paper ADA and ETH board longs closed at target (booked late); Lab CLS dip closed +26.08%. Trinity paper NQ short stopped out −1R. Lab champions 9→11→9→10→8→9→8; forward record 23 trades, −4.56%/trade. Probability board refreshed at 8:21 PM (first since Nov 25), no decent setups. Research (idea only): dip-buy edges decay, late paper entries lost 16 of 16, 5m ORB and 52-week-high screens unproven, turn-of-the-month edge faded after T+1. Problems: Lab vault pushes 403, usage-limit failures, 3D brain builder missing.
 related: ["[[ZERO trading agent]]", "[[Trading OS change log]]", "[[Daily desk 2026-11-26]]"]
 ---
 
@@ -78,5 +78,37 @@ Not financial advice.
 4. **Jarvis Brain 3D stale:** the watchdog reports brain/meta built Oct 22, and graphify-out/build_brain_data.py is still missing from the vault, so this run could not rebuild it either.
 5. **Usage limits:** the Daily Market Brief failed at 7:52 AM ("usage limit reached").
 6. **Trinity coverage gaps:** only 12 sessions recorded since Oct 15 (none between Nov 11 and Nov 25), though the task is scheduled every weekday.
+
+Not financial advice.
+
+## 20:42 ET
+
+Covers 5:42 PM to 8:42 PM ET.
+
+**Real trades:** none. Real crypto trader ran at 6:53 and 7:52 PM: no fresh board setup (only the BONK paper trade from Nov 24, too old for its 75-minute window), 0 real crypto trades open, bot account ••3001 effectively unfunded ($0.13 crypto buying power). Stock auto-trader is off-hours. 0 real 5m trades (Auto OFF). Breaker untripped.
+
+**Open paper positions:**
+- Crypto monitor board long: BONK from 2026-11-24 (10-day max).
+- Lab: 1 paper trade open (MU).
+
+**Probability board:** refreshed at **8:21 PM** on Tue Dec 1 bars, the first write since Nov 25, so the stale-board problem is cleared. No setups at "decent odds" tonight, 0 feed errors.
+
+**Crypto scan:** 5:45 PM SOL top-ranked; PEPE swept its 1h swing low. 6:46 PM DOGE top-ranked: DOGE, XRP, LTC and WIF swept 1h swing lows and closed back above; DOGE sweep + FVG setup was **−0.12R after fees**, skipped; LINK 1h RSI 28 (oversold). 7:46 PM LTC top-ranked: LTC sweep + FVG setup **−0.0R after fees**, paper skipped. No board hits, no paper opens or closes.
+
+**5m scout:** 5:48, 6:48 and 7:48 PM. 48 markets, 3 proven setups (RKLB ORB, SLS sweep-reclaim, SNAP ORB), none firing; alerts swapped at 5:48 PM (added RKLB > 57.655, NVTS 5m EMA21 cross, SLS < 13.9107; removed AMD, PINS and an older RKLB alert), then 3 active and unchanged. Auto OFF.
+
+**Lab (paper):** gens 2884, 2890 and 2896. Champions passing out-of-sample **8 → 8 → 8** (9 at 5:32 PM); 109 markets tested. Forward record unchanged at **23 trades, 26.1% wins, −4.56%/trade** (net −$7.87). Flaws flagged 7 → 6. No proposals.
+
+**Research (all idea only)**
+- U20261201T1832 (6:32 PM), **Finviz "new 52-week high" screen adds nothing.** On 78 Lab stocks (10 years, 0.10% cost), buying a close at a 52-week high and holding 20 days made +1.75%/trade before Dec 2023 vs +1.99% for buying any day; +5.06% vs +4.65% unseen, with 3 months giving 75% of the profit; −11.74%/trade since Sep (n = 15). 6 variants tested.
+- U20261201T1929 (7:29 PM), **ChatGPT app directory as agent income: no direct pay yet.** Current guidelines allow physical goods only through outside checkout and ban digital goods, subscriptions, upsells, ads and executing investment trades; no revenue share exists. Evidence thin.
+- U20261201T2030 (8:30 PM), **turn-of-the-month effect faded after T+1 settlement.** Holding the last 4 days through the 3rd trading day beat any-day buying by +0.38%/trade in 2016-23 (n = 6,150, t = 2.0) but trailed it by −0.79% from May 2024 to Aug 2026 (top 3 months = 97% of profit); crypto version −4.28%/trade after fees. 9 tests.
+
+**Problems seen**
+1. **Bot account unfunded**, so no real trades are possible.
+2. **Lab vault pushes refused (403)** again at 6:32, 7:29 and 8:30 PM (Ultron's task can't load the repo tool); the Dec 1 Lab journal, research and Ideas updates are in the database only.
+3. **Jarvis Brain 3D stale:** graphify-out/build_brain_data.py is still missing from the vault (only build_brain_map.py exists), so the Scribe can't rebuild it; the watchdog flagged brain/meta as last built Oct 22.
+4. **Usage limits:** the Daily Market Brief failed at 7:52 AM; next try tomorrow 7:52 AM.
+5. Cleared: the Probability board wrote fresh data at 8:21 PM.
 
 Not financial advice.
