@@ -3,13 +3,39 @@ tags: [trading, daily-desk]
 type: note
 created: 2026-12-02
 updated: 2026-12-02
-summary: No real trades (bot account ••3001 unfunded, $0.13 buying power). BONK board and Lab MU paper still open (MU about +21.7%). Lab champions 7→8→8→6→5→6→6; forward record 23 trades, −4.56%/trade. Research (idea only): heavy-volume dips, Finviz screens as entries, Apify income, pre-holiday effect, short-term momentum, Lab holiday-fill flaw. Problems: Lab vault pushes 403, 3D brain builder still missing, Market Brief usage-limit failure.
+summary: No real trades (bot account ••3001 unfunded, $0.13 buying power). BONK board and Lab MU paper still open (MU about +21.7%). Lab champions 7→8→8→6→5→6→6→6; forward record 23 trades, −4.56%/trade. Research (idea only): heavy-volume dips, Finviz screens, Apify income, pre-holiday effect, short-term momentum, equity-curve filters, overnight-gap source of the dip edge, Finviz parser bug. Problems: Lab vault pushes 403, 3D brain builder still missing, Market Brief usage-limit failure.
 related: ["[[ZERO trading agent]]", "[[Trading OS change log]]", "[[Daily desk 2026-12-01]]"]
 ---
 
 # Daily desk 2026-12-02
 
 Part of [[ZERO trading agent]]. Written by the Scribe every 3 hours, newest first. Previous desk: [[Daily desk 2026-12-01]].
+
+## 08:42 ET
+
+Covers 5:41 to 8:42 AM ET.
+
+**Real trades:** none. Real crypto trader ran at 5:52, 6:52 and 7:53 AM: no fresh board setup (the BONK paper trade from Nov 24 is too old to copy), 0 real crypto trades open, account ••3001 effectively unfunded ($0.13 buying power). 5-minute scout (5:49, 6:48, 7:49 AM): 48 markets, 3 proven setups (RKLB, SLS, SNAP), none firing, 3 Robinhood alerts unchanged, Auto OFF. Stock auto-trader starts at 9:50 AM; no open bot trades, breaker untripped.
+
+**Open paper positions:**
+- Crypto monitor board long: BONK from 2026-11-24 at 0.00000207 (stop 0.00000185315, target 0.00000228685, 10-day max ends about Dec 4).
+- Lab: MU RSI(3) dip from 2026-11-26 at 601.25, last 731.58 (about +21.7% on paper), stop 549.66, target 876.38.
+
+**Board setups that fired:** none. Probability board (last refresh 8:21 PM Dec 1) has no decent setups. Crypto scan 5:45 AM: SOL top-ranked (4h up), 6 new 1h sweeps (info only); 7:45 AM: WIF top-ranked (4h up), no new events. No board hits or paper exits. Crypto board promotion not eligible yet (5 of 10 closed board trades).
+
+**Lab:** gen 2956 → 2962 → 2968; 6 champions pass out-of-sample each run; 5 flaws; 65 markets tested (43 discovered). No new paper trades, no closes, no proposals. Forward record still 23 trades, −4.56%/trade (26.1% wins, −$7.87 net).
+
+**Research (all idea only):**
+- 6:29 AM: Pausing a dip rule after losses ("trading the equity curve") hurts: on 62 Lab stocks (4 fixed dip rules, 20,184 trades) the trades a last-10>0 or equity>MA10 filter skipped earned more than the ones it kept, in 2016-23 and on unseen 2024-Aug 2026; it only trimmed losses in the Sep-Dec 2026 slump. 4 filters. [Finance Magnates](https://www.financemagnates.com/forex/bloggers/equity-curve-trading-part-1-moving-averages/), [StrategyQuant](https://strategyquant.com/doc/article/better-results-with-equity-control.html).
+- 7:31 AM: The Lab's dip edge is mostly the overnight gap: buying at the next open instead of the close cuts it from +2.99% to +1.72%/trade (2024-Aug 2026) and to −0.38% since September; 16% of stops gap through (average overshoot 0.51R). [Lou, Polk & Skouras 2019](https://researchonline.lse.ac.uk/id/eprint/87481), [Tug of War paper](https://personal.lse.ac.uk/polk/research/TugOfWar.pdf).
+- 8:33 AM: Finviz is reachable but the Lab reads 0 names: its parser looks for old `data-boxover-ticker` markup, while Finviz now serves /screener/stocks with quote?t= links (an engine fix is needed). Retest of "RSI(14)<30 above SMA200" on 68 stocks: beat any uptrend day in 2016-Nov 2023 (+1.49% vs +0.25% per 5-day trade, n=196, t=1.8) but trailed it on unseen Dec 2023-Aug 2026 (+0.36% vs +0.89%), with the top 3 months making 237% of the profit. Fails gates 3 and 5. 4 variants. [Finviz screener help](https://finviz.com/help/screener).
+
+**Problems seen:**
+- Lab vault pushes failed 3 more times (6:29, 7:33, 8:33 AM): 403, kaydens-vault is not in the Lab task's authorized repositories and add_repo is not available in its runs. Lab research and Ideas reach the page database only.
+- Watchdog (7:45 AM): Jarvis Brain 3D database last built 2026-10-22. `graphify-out/build_brain_data.py` is still missing from the vault, so the Scribe's step 4 could not run again this run.
+- Daily Market Brief: Dec 1 run failed on a usage limit (watchdog flagged it); today's 7:53 AM run was still pending when this section was written.
+- Lab parser bug: Finviz discovery returns 0 names (see 8:33 AM research).
+- No scheduled-task, rule or script changes in this window; config/rules matches its snapshot.
 
 ## 05:41 ET
 
