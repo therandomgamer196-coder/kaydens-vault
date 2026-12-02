@@ -3,7 +3,7 @@ tags: [trading, daily-desk]
 type: note
 created: 2026-12-01
 updated: 2026-12-01
-summary: No real trades (bot account ••3001 unfunded, $0.13 buying power). Paper ADA and ETH board longs closed at target (booked late); Lab CLS dip closed +26.08%. Trinity paper NQ short stopped out −1R. Lab champions 9→11→9→10→8→9→8; forward record 23 trades, −4.56%/trade. Probability board refreshed at 8:21 PM (first since Nov 25), no decent setups. Research (idea only): dip-buy edges decay, late paper entries lost 16 of 16, 5m ORB and 52-week-high screens unproven, turn-of-the-month edge faded after T+1. Problems: Lab vault pushes 403, usage-limit failures, 3D brain builder missing.
+summary: No real trades (bot account ••3001 unfunded, $0.13 buying power). Paper ADA and ETH board longs closed at target (booked late); Lab CLS dip closed +26.08%. Trinity paper NQ short stopped out −1R. Lab champions 9→11→9→10→8→9→8→9→7; forward record 23 trades, −4.56%/trade. Probability board refreshed at 8:21 PM (first since Nov 25), no decent setups. Research (idea only): dip-buy edges decay, late paper entries lost 16 of 16, 5m ORB, 52-week-high, turn-of-the-month, IBS next-open entries, December loser dips and ATR sizing all fail or unproven. Problems: Lab vault pushes 403, usage-limit failures, 3D brain builder missing.
 related: ["[[ZERO trading agent]]", "[[Trading OS change log]]", "[[Daily desk 2026-11-26]]"]
 ---
 
@@ -110,5 +110,38 @@ Covers 5:42 PM to 8:42 PM ET.
 3. **Jarvis Brain 3D stale:** graphify-out/build_brain_data.py is still missing from the vault (only build_brain_map.py exists), so the Scribe can't rebuild it; the watchdog flagged brain/meta as last built Oct 22.
 4. **Usage limits:** the Daily Market Brief failed at 7:52 AM; next try tomorrow 7:52 AM.
 5. Cleared: the Probability board wrote fresh data at 8:21 PM.
+
+Not financial advice.
+
+## 23:42 ET
+
+Covers 8:42 PM to 11:42 PM ET.
+
+**Real trades:** none. Real crypto trader ran at 8:52, 9:52 and 10:53 PM: no fresh board setup, 0 real crypto trades open, bot account ••3001 effectively unfunded ($0.45 value, $0.13 crypto buying power). Stock auto-trader is off-hours. 0 real 5m trades (Auto OFF). Breaker untripped.
+
+**Open paper positions:**
+- Crypto monitor board long: BONK from 2026-11-24 at 0.00000207000 (stop 0.00000185315, target 0.00000228685, 10-day max ends about Dec 4).
+- Lab: MU RSI dip from 2026-11-26 at 601.25, last 731.58 (about +21.7% on paper), target 876.38, stop 549.66.
+
+**Probability board:** no new run since 8:21 PM; still no setups at "decent odds".
+
+**Crypto scan:** 8:46 PM LINK top-ranked; a prior-day-low sweep, and a LINK setup was **skipped, entry window missed** (1.34R after fees at the ask, under the 1.5R minimum). 9:45 PM LINK top-ranked with 1h RSI 27 (oversold); PEPE **−6.3% in 24h**. 10:45 PM LINK top-ranked; LINK **−5.3% in 24h**. No board hits, no paper opens or closes.
+
+**5m scout:** 8:48, 9:48 and 10:48 PM. 48 markets, 3 proven setups (RKLB, SLS, SNAP), none firing; 3 Robinhood alerts active, unchanged. Auto OFF.
+
+**Lab (paper):** gens 2902, 2908 and 2914. Champions passing out-of-sample **9 → 9 → 7**; markets tested fell 109 → 108 → 74 (discovered list 87 → 52). Forward record unchanged at **23 trades, 26.1% wins, −4.56%/trade** (net −$7.87). 6 flaws flagged. No proposals.
+
+**Research (all idea only)**
+- U20261201T2129 (9:32 PM), **IBS "close near the low" dip only works if you buy at the close.** On 88 Lab stocks, IBS < 0.1 bought at the close and sold next close made +0.39%/trade unseen (Dec 2023 to Dec 2026, n = 7,226, t = 3.8; top 3 months = 35% of profit) vs +0.10% for any day; buying at the next open turned it negative (−0.12%/trade), and every version lost about −0.35%/trade since Sep. Crypto lost −1.1% to −1.7%/trade after fees. 7 variants. Sources: [Pandey & Joshi 2023 (arXiv)](https://arxiv.org/abs/2306.12434v1), [QuantifiedStrategies](https://www.quantifiedstrategies.com/?p=1193213).
+- U20261201T2229 (10:29 PM), **December tax-loss selling vs Z.E.R.O dip-buys.** RSI(2) < 25 dips in 2026 losers during Dec 1-20 trailed dips in YTD winners in 7 of 9 years (5-day hold, +0.52% vs +2.79% average of yearly means); the January rebound in big losers did not show up in 2023-25 (−0.72% vs +2.56%). 40 of 79 Lab stocks are 2026 losers. 12 variants, thin evidence. Sources: [Lynch, Puckett & Yan 2014](https://www.lehigh.edu/~xuy219/research/ToY.pdf), [Grinblatt & Keloharju 2002 (NBER)](https://www.nber.org/papers/w8745.pdf).
+- U20261201T2330 (11:30 PM), **Equal-risk (ATR) sizing would not help the dip rules.** On the Lab's 40 hall rules (7 stocks), sizing each $7.50 trade by stop distance cut unseen profit from +$136.6 to +$114.8 (n = 1,168, Jan-Nov 2026) because wide-stop trades earned the most (+2.47% vs +1.10%/trade); all 40 rules together lost −2.1%/trade since Sep. 4 variants. Sources: [Harvey et al. 2018 (Duke)](https://people.duke.edu/~charvey/Research/Published_Papers/P135_The_impact_of.pdf), [Man Institute](https://www.man.com/maninstitute/the-impact-of-volatility-targeting).
+
+**Problems seen**
+1. **Bot account unfunded**, so no real trades are possible.
+2. **Lab vault pushes refused (403)** at 9:34, 10:29 and 11:33 PM (Ultron's task can't load the repo tool); its Dec 1 Lab journal, research and Ideas updates are in the database only (U20261201T2330 holds the journal).
+3. **Jarvis Brain 3D stale:** graphify-out/build_brain_data.py is still missing from the vault, so this run could not rebuild it either.
+4. **Lab market list shrank** from 109 to 74 at 11:30 PM (discovered stocks 87 → 52); champions dropped 9 → 7. Could be a screener data gap; worth watching next run.
+
+No rule, config or scheduled-task changes in this window.
 
 Not financial advice.
