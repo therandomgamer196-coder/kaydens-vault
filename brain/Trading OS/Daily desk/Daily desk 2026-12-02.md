@@ -3,13 +3,45 @@ tags: [trading, daily-desk]
 type: note
 created: 2026-12-02
 updated: 2026-12-02
-summary: No real trades (bot account ••3001 unfunded, $0.13 buying power). BONK board and Lab MU paper still open (MU about +21.6%). Lab champions 7→8→8→6→5→6→6→6→6→6→7→8→8→9; forward record 23 trades, −4.56%/trade. Research (idea only): heavy-volume dips, Finviz screens, Apify income, pre-holiday effect, short-term momentum, equity-curve filters, overnight-gap source of the dip edge, Finviz parser bug, Envato income, turn-of-month, Bollinger dips, Lab out-of-sample selection bias, position caps, liquidity and dips. Problems: Lab vault pushes 403, 3D brain builder still missing, Market Brief usage-limit failure and a run stuck pending since 7:53 AM.
+summary: No real trades (bot account ••3001 unfunded, $0.13 buying power). BONK board and Lab MU paper still open (MU about +21.6%). Lab champions 7→8→8→6→5→6→6→6→6→6→7→8→8→9→9→9→9→11→12; forward record 23 trades, −4.56%/trade. Research (idea only): heavy-volume dips, Finviz screens, Apify income, pre-holiday effect, short-term momentum, equity-curve filters, overnight-gap source of the dip edge, Finviz parser bug, Envato income, turn-of-month, Bollinger dips, Lab out-of-sample selection bias, position caps, liquidity and dips. Problems: Lab vault pushes 403, 3D brain builder still missing, Market Brief usage-limit failure and a run stuck pending since 7:53 AM. Evening: Trinity paper NQ long +0.61R at 2R; 5m scout fired MWH, BB, PTRN, LFTO (alerts only); Scribe 5:41 PM run failed on usage limit.
 related: ["[[ZERO trading agent]]", "[[Trading OS change log]]", "[[Daily desk 2026-12-01]]"]
 ---
 
 # Daily desk 2026-12-02
 
 Part of [[ZERO trading agent]]. Written by the Scribe every 3 hours, newest first. Previous desk: [[Daily desk 2026-12-01]].
+
+## 20:41 ET
+
+Covers 2:41 PM to 8:41 PM ET (the 5:41 PM Scribe run failed on a usage limit, so this section covers both windows).
+
+**Real trades:** none. Stock auto-trader ran at 2:50 and 3:51 PM: bot account ••3001 unfunded ($0.13 buying power, about $0.45 total incl. SOL dust), no open bot trades, no entries or exits, breaker untripped; GOOGL sweep still needs a dip under 278.30 (day low 290.80); all eight 4h EMA20s still under EMA50. Real crypto trader (2:52, 3:52, 4:53, 6:52, 7:52 PM): no fresh board setup, 0 real crypto trades open, no orders. 5-minute scout Auto OFF (alerts only).
+
+**Open paper positions:**
+- Crypto monitor board long: BONK from 2026-11-24 at 0.00000207 (stop 0.00000185315, target 0.00000228685, 10-day max ends about Dec 4).
+- Lab: MU RSI(3) dip from 2026-11-26 at 601.25 (stop 549.66, target 876.38), still open.
+
+**Setups that fired:**
+- Probability board refreshed 8:21 PM: no decent setups, no data errors.
+- 5-minute scout (Robinhood app alerts only, no trades): MWH RSI(2) dip fired at 2:48 and 3:48 PM (55.6% of 9 unseen trades); BB, PTRN and LFTO RSI(2) dips fired on the 3:55 PM candle (50% of 8, 50% of 8, 40% of 20 unseen trades). Proven setups 8 → 9; Robinhood alerts 8 → 9 (+PTRN RSI below 20, TXG re-added, −TXG/+TXG rotation). Samples are tiny (n=8-20), so these could be luck.
+- Trinity paper (4:26 PM): NQ long at 27350.5 (10:36 AM ET), stop 27238.75 (111.75 pts); 1R +1R, 2R +0.61R (+$136.34 on one micro), 3R +0.61R. ES: no full setup by noon. See [[Trinity NQ ES]].
+- Crypto scan: SUI then WIF top-ranked; 7:45 PM WIF sweep + FVG long seen but skipped (0.28R after fees); PEPE, ADA and LTC 1h RSI 27-30 (oversold); ETH and DOGE swept their prior-day lows and closed back above at 5:00 PM.
+
+**Lab:** gen 3010 → 3016 → 3022 → 3028 → 3034; champions passing out-of-sample 9 → 9 → 9 → 11 → 12; markets tested 129 → 131 (109 discovered). No new paper trades, no closes, no proposals. Forward record still 23 trades, −4.56%/trade (26.1% winners, −$7.87 net). 5 flaws flagged.
+
+**Research (all idea only):**
+- 3:30 PM: Finviz "New 52-week high" breakouts held 20 days beat a random day (+2.31% vs +1.87% 2016-23; +7.24% vs +4.93% unseen 2024-Aug 2026), but the 5-day hold failed unseen. Also found why the Lab reads 0 Finviz names (parser looks for old markup). 8 variants.
+- 4:32 PM: Income avenue: Framer Marketplace templates (0% cut, 50% referral commission for 12 months; Framer says it paid creators $6.5M in 2025), but no median earnings are published and listing is now unreviewed. Estimate, thin evidence.
+- 5:29 PM: IBS < 0.2 (close near the day's low) sharpens RSI(3) dips only with a near-close entry: +0.27% → +0.47%/trade (2016-23) and +0.99% → +1.14% (unseen), but a next-open entry gives most of it back. 10 variants.
+- 7:30 PM: Market regime: Connors' "SPY above 200-day" filter adds nothing on 109 Lab stocks; dips taken while SPY also fell made +0.28% / +1.62% / +0.35% per trade (train / unseen / Sep-Nov) vs lone-stock dips −0.12% / +0.62% / −6.32%. 9 filters. [StockCharts RSI(2)](https://chartschool.stockcharts.com/table-of-contents/trading-strategies-and-models/trading-strategies/rsi-2), [CXO Advisory](https://cxoadvisory.com/technical-trading/a-few-notes-on-short-term-trading-strategies-that-work)
+- 8:30 PM: Flaw: hourly stop checks on fractional shares cost about 0.04R per trade and triple the worse-than-−1.5R losses vs a resting stop (16.2% → 5.3%); Robinhood stop orders take whole shares only, which fit $25-30 positions in 34% of Lab names. 4 exit modes. [Robinhood stop orders](https://robinhood.com/us/en/support/articles/stop-order), [fractional shares](https://robinhood.com/us/en/support/articles/fractional-shares)
+
+**Problems seen:**
+- Scribe's 5:41 PM run failed (usage limit); watchdog flagged it at 7:46 PM. No log docs from the ~5:45 PM crypto scan, 5:48 PM 5m scout, 5:52 PM real crypto check or 6:29 PM Lab run either, likely the same limit.
+- Lab vault pushes failed 5 more times (3:34, 4:34, 5:33, 7:30, 8:30 PM): 403, kaydens-vault is not in the Lab task's authorized repositories and add_repo is not available in its runs. Lab research, Ideas and tonight's Lab journal are only in the page database.
+- Jarvis Brain 3D still not rebuilt: `graphify-out/build_brain_data.py` is still missing from the vault, so the page database stays at 2026-10-22 (watchdog 3:45 and 7:46 PM).
+- Daily Market Brief's 7:53 AM run still shows pending after about 13 hours.
+- No scheduled-task, rule or script changes in this window; config/rules matches its snapshot.
 
 ## 14:41 ET
 
