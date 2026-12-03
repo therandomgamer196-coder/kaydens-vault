@@ -3,13 +3,40 @@ tags: [trading, daily-desk]
 type: note
 created: 2026-12-02
 updated: 2026-12-02
-summary: No real trades (bot account ••3001 unfunded, $0.13 buying power). BONK board and Lab MU paper still open (MU about +21.6%). Lab champions 7→8→8→6→5→6→6→6→6→6→7→8→8→9→9→9→9→11→12; forward record 23 trades, −4.56%/trade. Research (idea only): heavy-volume dips, Finviz screens, Apify income, pre-holiday effect, short-term momentum, equity-curve filters, overnight-gap source of the dip edge, Finviz parser bug, Envato income, turn-of-month, Bollinger dips, Lab out-of-sample selection bias, position caps, liquidity and dips. Problems: Lab vault pushes 403, 3D brain builder still missing, Market Brief usage-limit failure and a run stuck pending since 7:53 AM. Evening: Trinity paper NQ long +0.61R at 2R; 5m scout fired MWH, BB, PTRN, LFTO (alerts only); Scribe 5:41 PM run failed on usage limit.
+summary: No real trades (bot account ••3001 unfunded, $0.13 buying power). BONK board and Lab MU paper still open (MU about +21.6%). Lab champions 7→8→8→6→5→6→6→6→6→6→7→8→8→9→9→9→9→11→12; forward record 23 trades, −4.56%/trade. Research (idea only): heavy-volume dips, Finviz screens, Apify income, pre-holiday effect, short-term momentum, equity-curve filters, overnight-gap source of the dip edge, Finviz parser bug, Envato income, turn-of-month, Bollinger dips, Lab out-of-sample selection bias, position caps, liquidity and dips. Problems: Lab vault pushes 403, 3D brain builder still missing, Market Brief usage-limit failure and a run stuck pending since 7:53 AM. Evening: Trinity paper NQ long +0.61R at 2R; 5m scout fired MWH, BB, PTRN, LFTO (alerts only); Scribe 5:41 PM run failed on usage limit. Late night: Lab champions 11→5→4, no new trades; research on losing-streak breakers, weekend effect, Finviz top losers (idea only).
 related: ["[[ZERO trading agent]]", "[[Trading OS change log]]", "[[Daily desk 2026-12-01]]"]
 ---
 
 # Daily desk 2026-12-02
 
 Part of [[ZERO trading agent]]. Written by the Scribe every 3 hours, newest first. Previous desk: [[Daily desk 2026-12-01]].
+
+## 23:41 ET
+
+Covers 8:41 PM to 11:41 PM ET.
+
+**Real trades:** none. Market closed; stock auto-trader did not run. Real crypto trader (8:52, 9:52, 10:53 PM): no fresh board setup, 0 real crypto trades open, account ••3001 effectively unfunded ($0.13 crypto buying power). 5-minute scout Auto OFF (alerts only).
+
+**Open paper positions:**
+- Crypto monitor board long: BONK from 2026-11-24 (10-day max ends about Dec 4), still open.
+- Lab: 1 paper trade open (MU RSI(3) dip from 2026-11-26), 0 new, 0 closed.
+
+**Setups that fired:**
+- No new ones. 5-minute scout (8:47, 9:47, 10:48 PM) only re-listed the BB, PTRN and LFTO dips from the 3:55 PM candle (already alerted); 9 proven setups, 9 Robinhood alerts unchanged.
+- Crypto scan: WIF top-ranked (4h up) all evening; 8:45 PM BONK and LTC swept their prior-day lows; a BONK sweep setup was skipped on fees; no board hits.
+
+**Lab:** gen 3040 → 3046 → 3052; champions passing out-of-sample 11 → 5 → 4 (markets tested 118 → 98 → 91 as the discovered list shrank 96 → 69). No new paper trades, no closes, no proposals. Forward record still 23 trades, −4.56%/trade (26.1% winners, −$7.87 net). 5 flaws flagged.
+
+**Research (all idea only):**
+- 9:30 PM: Risk: a losing-streak circuit breaker is drawdown insurance, not an edge. On 104 Lab stocks dip outcomes cluster (win rate after 3 straight losses 40-46% vs 57-65%), but pausing after losses lowered 2016-23 return per trade in all 4 variants while cutting the worst run by 30%. 5 rules. [Kaminski & Lo 2014](https://econpapers.repec.org/RePEc:eee:finmar:v:18:y:2014:i:c:p:234-254), [MIT paper](https://dspace.mit.edu/bitstream/handle/1721.1/114876/Lo_When%20Do%20Stop-Loss.pdf)
+- 10:29 PM: Weekend effect: day of week is not a filter. Friday dips bought Monday led in 2016-23 (+0.47%/trade) but were only average on unseen 2023-26 (+0.87% vs +0.82%), with 80% of the profit from 5 dates. 18 comparisons. [Abraham & Ikenberry 1994](https://ideas.repec.org/a/cup/jfinqa/v29y1994i02p263-277_00.html), [Boston Fed](https://www.bostonfed.org/-/media/Documents/Workingpapers/PDF/wp98_6.pdf)
+- 11:29 PM: Finviz "Top losers" (−5% day on a big stock) is a weak buy signal: +0.6%/trade vs each stock's normal return, t 1.6, best 5 dates carry most of it; lone-stock drops lost −8.07%/trade in the Sep-Dec slump. 20 comparisons. [Cox & Peterson 1994](https://econpapers.repec.org/RePEc:bla:jfinan:v:49:y:1994:i:1:p:255-67)
+
+**Problems seen:**
+- Lab vault pushes failed 3 more times (9:30, 10:29, 11:34 PM): 403, kaydens-vault is not in the Lab task's authorized repositories and add_repo is not available in its runs. Lab research, Ideas and Lab journal stay only in the page database.
+- Jarvis Brain 3D still not rebuilt: `graphify-out/build_brain_data.py` is still missing from the vault, so its database stays at 2026-10-22. add_repo is also not available to this Scribe run.
+- Daily Market Brief's 7:53 AM run is now marked abandoned.
+- No scheduled-task, rule or script changes in this window; config/rules matches its snapshot.
 
 ## 20:41 ET
 
