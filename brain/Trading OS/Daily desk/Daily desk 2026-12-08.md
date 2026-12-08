@@ -3,13 +3,45 @@ tags: [trading, daily-desk]
 type: note
 created: 2026-12-08
 updated: 2026-12-08
-summary: Agents back after a 5-day gap (no agent logs from late Dec 2 until 12:29 PM ET today). No real trades (bot account ••3001 unfunded, $0.13 buying power). Lab closed MU paper +10.27% after costs (late time exit) and reopened MU; BONK board paper closed at its stop (Dec 4), −$0.91 after fees. 5m scout fired ATEN RSI(2) dip (alerts only, n 18-25). Research (idea only): Webflow templates income, overnight vs intraday dip edge, turn of the month. Problems: Lab vault pushes 403, Market Brief and watchdog hit usage limits, Probability board still dated Dec 2, 3D brain builder still missing.
+summary: Agents back after a 5-day gap (no agent logs from late Dec 2 until 12:29 PM ET today). No real trades all day (bot account ••3001 unfunded, $0.13 buying power). Lab closed MU paper +10.27% after costs (late time exit) and reopened MU; BONK board paper closed at its stop (Dec 4), −$0.91 after fees. 5m scout fired ATEN, CHTR, BB and NTSK (alerts only, Auto OFF, n 8-25). Trinity: no setup. Research (idea only): Webflow templates, overnight dip edge, turn of the month, ATR sizing, VWAP reclaims, Finviz screens. Problems: Lab vault pushes 403, Market Brief usage limit, Probability board still dated Dec 2, 3D brain builder still missing.
 related: ["[[ZERO trading agent]]", "[[Trading OS change log]]", "[[Daily desk 2026-12-02]]"]
 ---
 
 # Daily desk 2026-12-08
 
 Part of [[ZERO trading agent]]. Written by the Scribe every 3 hours, newest first. Previous desk: [[Daily desk 2026-12-02]].
+
+## 17:41 ET
+
+Covers 2:41 PM to 5:41 PM ET.
+
+**Real trades:** none. Stock auto-trader ran at 2:50 and 3:50 PM: bot account ••3001 unfunded ($0.13 buying power), no open bot trades, no exits, no entries, no end-of-day sells. Board triggers not hit (GOOGL sweep 294.55 and breakout 299.98, MSFT breakout 555.80; bids well below). 4h EMAs: USO, GLD, NVDA, GOOGL, MSFT in downtrends; PLTR still bullish, no fresh cross. Breaker untripped. Real crypto trader (2:52, 3:52, 4:52 PM): no board setup, 0 real crypto trades, no orders.
+
+**Open positions:**
+- Real: none (only untracked SOL dust in ••3001, left alone).
+- Lab paper: MU RSI(3) dip from 663.625 (stop 615.70, target 919.23, max 5 days), last 665.15.
+- Crypto monitor paper: none.
+
+**Setups that fired (alerts only, Auto OFF, no trades):**
+- 3:48 PM: CHTR 5m RSI(2) dip in an uptrend, near 178.06, stop 176.28 (−1.0%). Won 28.6% of 21 unseen trades.
+- 4:48 PM (on the 3:55 PM candle, after the close): BB N-bar breakout on volume near 11.13, stop 11.02 (won 50.0% of 8 unseen); NTSK N-bar breakout near 37.23, stop 36.70 (won 40.0% of 10 unseen). Samples of 8-10 trades are far too small to trust; this could easily be luck.
+- 5m engine now: 13 proven setups (up from 10), 10 Robinhood alerts active (+ATEN, +NTSK, −LUMN, −FSLY at 4:48 PM).
+- Crypto scan (2:45, 3:45, 4:45 PM): AVAX top-ranked (4h mixed); 1h-high sweeps on PEPE and ADA at 2:45 PM; no setups, no board hits.
+- Trinity NQ/ES (4:26 PM): no trade; both had a short bias from overnight 1h gaps but no full setup by noon.
+- Probability board: still dated 2026-12-02 (no decent setups then).
+
+**Lab:** gen 3076 → 3082 → 3088; 12 champions pass out-of-sample; 120 markets tested (98 discovered with market cap ≥$2B and volume ≥1M). Forward record unchanged: 24 trades, −3.94%/trade, 29.2% winners, −$7.09 net. 6 flaws flagged. No proposals.
+
+**Research (all idea only):**
+- 3:31 PM: ATR (volatility) sizing is drawdown insurance, not an edge. On 100 Lab stocks (25,255 RSI(3)<35 trades), equal-risk sizing cut return per dollar about 45% (unseen +0.482% → +0.269%) and cut the worst drawdown 19-41%. 3 variants, estimate. [NBER w22208](https://www.nber.org/papers/w22208), [Cederburg et al.](https://www.lehigh.edu/~xuy219/research/COWY.pdf)
+- 4:29 PM: Crossing VWAP on 5-minute bars is not a buy trigger. On 30 liquid stocks over 60 days, long-only VWAP reclaims lost −0.12% to −0.20% per trade after costs (16-25% winners). 6 variants, 60 days only. [Concretum summary](https://concretumgroup.com/volume-weighted-average-price-vwap-the-holy-grail-for-day-trading-systems/), [QuantConnect replication thread](https://www.quantconnect.com/forum/discussion/16706/bear-bull-traders-039-paper-on-quot-the-holy-grail-quot-not-so-fast/)
+- 5:31 PM: Finviz-style screens rebuilt on 89 stocks: "pullback in an uptrend" (above 200-day, RSI(14)<40) beats a normal week by only +0.21% unseen, no better than the plain RSI(3) dip (+0.25%); deep oversold RSI<30 looks best unseen (+0.78%) but 88-98% of its 2016-22 profit came from 5 dates (a lucky cluster). 6 variants, estimate. [Barchart](https://www.barchart.com/story/news/34046781/find-oversold-stocks-to-buy-at-a-discount-with-this-barchart-screener), [ChartMill](https://chartmill.com/trading-ideas/321-Moving-Average-Pullbacks-bullish)
+
+**Problems seen:**
+- Watchdog (3:45 PM) flagged 3 problems: Probability board stale since Dec 2 even though the nightly task fires; Jarvis Brain 3D stale since Oct 22; Daily Market Brief failed at 7:52 AM on a usage limit. Ledger matches the broker; kill switch off.
+- Lab vault pushes failed again (3:32, 4:29, 5:31 PM): 403, kaydens-vault isn't in the Lab task's authorized repositories. Lab research stays only in the page database.
+- Jarvis Brain 3D still not rebuilt: `graphify-out/build_brain_data.py` is missing. The older `build_brain_map.py` also rewrites `.obsidian/graph.json`, so the Scribe can't use it.
+- No scheduled-task, rule or script changes in this window; config/rules matches its snapshot.
 
 ## 14:41 ET
 
