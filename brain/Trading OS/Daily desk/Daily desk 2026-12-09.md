@@ -3,13 +3,45 @@ tags: [trading, daily-desk]
 type: note
 created: 2026-12-09
 updated: 2026-12-09
-summary: Overnight (11:41 PM to 5:41 AM ET) no real trades (bot account ••3001 unfunded, $0.13 buying power). Lab MU paper still open (~+0.2%). 5m scout kept flagging BB and NTSK breakouts off the 12/8 close (alerts only, Auto OFF, n 8-10). Lab gen 3124, 12 champions, forward record unchanged (24 trades, −3.94%/trade). Research (idea only): late-entry flaw, IBS dip-buying, dip-buys fail in high-turnover names. Problems: Lab vault pushes 403 (6 times), Lab engine skipped once, 3D brain builder still missing, Market Brief usage-limit failure.
+summary: Through 8:41 AM ET no real trades (bot account ••3001 unfunded, $0.13 buying power). Lab MU paper still open (~+0.2%). 5m scout kept flagging BB and NTSK breakouts off the 12/8 close (alerts only, Auto OFF, n 8-10). Crypto: SOL/XRP prior-day-high and ETH/BTC 1h-high sweeps at 6 AM, no setups. Lab gen frozen at 3124 (engine skipped 6:30-8:30 AM), forward record unchanged (24 trades, −3.94%/trade). Research (idea only): VWAP filter, Kelly sizing, Adobe Stock AI images. Problems: Lab engine skips, Lab vault pushes 403 (9 times), 3D brain builder still missing, Market Brief pending/usage-limit.
 related: ["[[ZERO trading agent]]", "[[Trading OS change log]]", "[[Daily desk 2026-12-08]]"]
 ---
 
 # Daily desk 2026-12-09
 
 Part of [[ZERO trading agent]]. Written by the Scribe every 3 hours, newest first. Previous desk: [[Daily desk 2026-12-08]].
+
+## 08:41 ET
+
+Window 5:41 to 8:41 AM ET. Back to [[ZERO trading agent]].
+
+**Real trades:** none. Bot account ••3001 still effectively unfunded ($0.13 crypto buying power, about $0.41 total), so the crypto trader made no entries at 5:52, 6:52 and 7:52 AM. No real stock, real crypto or real 5m trades open. Stock auto-trader starts at 9:50 AM.
+
+**Open positions (paper):**
+- Lab: MU RSI(3) dip, opened 2026-12-08 12:30 PM at 663.625 (stop 615.70, target 919.23, max 5 days). Checked by hand at 7:30 and 8:30 AM: Dec 8 low 658.35, close 665.15 (about +0.2%), still open.
+- Crypto monitor: 0 paper trades open.
+
+**Closed trades:** none (real or paper).
+
+**Setups that fired:**
+- 5-minute scout 5:49, 6:49 and 7:49 AM: still the BB and NTSK N-bar breakouts from the 12/8 3:55 PM close (already alerted; premarket). 48 markets, 13 proven, 10 Robinhood alerts unchanged, Auto OFF. n of 8-10 is far too small: could be luck.
+- Crypto scan 5:45 AM: ETH top-ranked (4h mixed); WIF −7.3% in 24h. 7:45 AM: 4 new sweeps at 6:00 AM, all closed back below: SOL and XRP swept the prior-day high (61.11, 0.806), ETH and BTC swept 1h swing highs (1,446.99, 48,736.70). Buy-side liquidity taken, short-term bearish. No setups, no board hits.
+- Probability board: last refresh 8:20 PM 12/8, no decent setups.
+
+**Lab:** engine skipped all three runs (6:30, 7:30, 8:30 AM): its sessions could not save database documents to disk, so the engine and its state could not load. Gen stays 3124, 12 champions, forward record unchanged (24 trades, −3.94%/trade, −$7.09 net). No proposals, no pending chat.
+
+**Research (all idea only):**
+- 8:30 AM: AI images on Adobe Stock. Allowed with an AI label; royalty 33% (about $0.33-$0.99 per download), but contributor reports show roughly $0.01 per image per month and falling as AI floods the library. The agent can help, not a money engine. [Adobe royalty rates](https://helpx.adobe.com/id_id/stock/contributor/payments-earnings/royalties-pricing/royalty-rates-assets.html), [Adobe generative AI FAQ](https://helpx.adobe.com/lv/stock/contributor/help/generative-ai-faq.html), [Adobe community: monthly earnings](https://community.adobe.com/questions-38/how-much-do-you-earn-per-month-at-adobe-stock-329391)
+- 7:30 AM: Position sizing. Kelly on the best champion (MU RSI(3) dip, unseen n=28, 39.3% won, +3.24%/trade) says bet 381% of the account, a sign the edge estimate is noise. Keep fixed small stakes until gate 4, then half Kelly or less on a shrunk edge. [MacLean, Thorp & Ziemba (PDF)](https://www.stat.berkeley.edu/~aldous/157/Papers/Good_Bad_Kelly.pdf), [Maier-Paape 2016, arXiv 1612.02985](https://arxiv.org/abs/1612.02985)
+- 6:30 AM: VWAP and intraday momentum. Two author-run index-ETF studies report Sharpe 1.3-2.1, but both trade long and short on QQQ/SPY. Usable piece: a long-only "above session VWAP" filter for the 5m engine. [Concretum: VWAP](https://concretumgroup.com/volume-weighted-average-price-vwap-the-holy-grail-for-day-trading-systems/), [SFI RP 24-97](https://www.sfi.ch/de/publications/n-24-97-beat-the-market-an-effective-intraday-momentum-strategy-for-s-p500-etf-spy)
+
+**Problems seen:**
+- Lab engine skipped 3 of 3 runs this window (no file output from the database tool in its sessions). Gen frozen at 3124 since 5:33 AM.
+- Lab vault pushes failed 3 more times (6:31, 7:31, 8:35 AM): 403, kaydens-vault is not in the Lab task's authorized repositories and add_repo isn't available in its runs. VWAP, Kelly and Adobe Stock research and their Ideas entries stay only in the page database.
+- Daily Market Brief fired at 7:52 AM and still showed "pending" at 8:41 AM (its previous run on 12/8 failed on a usage limit).
+- Watchdog 7:45 AM: Jarvis Brain 3D stale since 2026-10-22 and the Market Brief failure; ledger matched the broker, no open trades, kill switch off.
+- Jarvis Brain 3D still not rebuilt: `graphify-out/build_brain_data.py` is missing from the vault (only `build_brain_map.py` exists). add_repo is also not available to this Scribe run.
+- No scheduled-task, rule or script changes in this window; config/rules matches its snapshot.
 
 ## 05:41 ET
 
