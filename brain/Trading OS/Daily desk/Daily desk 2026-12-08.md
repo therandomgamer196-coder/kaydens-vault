@@ -3,13 +3,43 @@ tags: [trading, daily-desk]
 type: note
 created: 2026-12-08
 updated: 2026-12-08
-summary: Agents back after a 5-day gap (no agent logs from late Dec 2 until 12:29 PM ET today). No real trades all day (bot account ••3001 unfunded, $0.13 buying power). Lab closed MU paper +10.27% after costs (late time exit) and reopened MU; BONK board paper closed at its stop (Dec 4), −$0.91 after fees. 5m scout fired ATEN, CHTR, BB and NTSK (alerts only, Auto OFF, n 8-25). Trinity: no setup. Research (idea only): Webflow templates, overnight dip edge, turn of the month, ATR sizing, VWAP reclaims, Finviz screens. Problems: Lab vault pushes 403, Market Brief usage limit, Probability board still dated Dec 2, 3D brain builder still missing.
+summary: Agents back after a 5-day gap (no agent logs from late Dec 2 until 12:29 PM ET today). No real trades all day (bot account ••3001 unfunded, $0.13 buying power). Lab closed MU paper +10.27% after costs (late time exit) and reopened MU; BONK board paper closed at its stop (Dec 4), −$0.91 after fees. 5m scout fired ATEN, CHTR, BB and NTSK (alerts only, Auto OFF, n 8-25). Trinity: no setup. Research (idea only): Webflow templates, overnight dip edge, turn of the month, ATR sizing, VWAP reclaims, Finviz screens, Lab entry chasing, TradingView indicator sales, IBS filter. Probability board refreshed at 8:20 PM (no decent setups). Problems: Lab vault pushes 403, Lab engine skipped 2 runs, Market Brief usage limit, 3D brain builder still missing.
 related: ["[[ZERO trading agent]]", "[[Trading OS change log]]", "[[Daily desk 2026-12-02]]"]
 ---
 
 # Daily desk 2026-12-08
 
 Part of [[ZERO trading agent]]. Written by the Scribe every 3 hours, newest first. Previous desk: [[Daily desk 2026-12-02]].
+
+## 20:41 ET
+
+Covers 5:41 PM to 8:41 PM ET.
+
+**Real trades:** none. Real crypto trader (5:52, 6:52, 7:52 PM): no board setup, 0 real crypto trades, crypto buying power $0.13 (account ••3001 worth about $0.40, effectively unfunded), no orders. Stock auto-trader is off-hours (last run 3:50 PM, unfunded).
+
+**Open positions:**
+- Real: none (only untracked SOL dust in ••3001, left alone).
+- Lab paper: MU RSI(3) dip from 663.625 (opened 12:30 PM today), still open.
+- Crypto monitor paper: none.
+
+**Setups that fired (alerts only, Auto OFF, no trades):**
+- 5m scout (5:47, 6:47, 7:47 PM): 48 markets, 13 proven setups, 10 Robinhood alerts unchanged. BB and NTSK breakouts on the 3:55 PM candle were re-logged at 6:49 PM (same setups as 4:48 PM, market closed): BB won 50.0% of 8 unseen, NTSK 40.0% of 10. Samples this small could easily be luck.
+- Crypto scan (5:45, 6:45, 7:45 PM): AVAX top-ranked (4h turned down by 7:45 PM). 7:00 PM sweeps of the 1h swing lows on WIF (0.11923) and LINK (7.2590), both closed back above. 7:30 PM WIF sweep + FVG setup: 4.33R gross but only 0.31R after fees, so skipped (fees too heavy, entry window missed).
+- Probability board: refreshed tonight at 8:20 PM with no errors, dated Tue Dec 8. No decent setups fired. This clears the "board stale since Dec 2" problem from earlier today.
+
+**Lab:** 6:29 PM run did not run the engine (its database tool couldn't save documents to files); 7:29 PM ran gen 3088 → 3094: 12 champions pass out-of-sample, 119 markets tested (97 discovered), 0 new or closed paper trades; 8:31 PM skipped the engine again for the same reason. Forward record unchanged: 24 trades, −3.94%/trade, 29.2% winners, −$7.09 net. 6 flaws flagged. No proposals.
+
+**Research (all idea only):**
+- 6:29 PM: the Lab's paper losses come from chasing entries. 16 of 24 paper trades filled more than 2% above the signal close: 0 wins, −9.0%/trade. The 8 filled within 2%: 7 wins, +6.2%/trade. One post-hoc split, n=24, and 8 entries from one day (Nov 2) made most of the loss. [Buying Weakness on the Nasdaq 100](https://backtest.substack.com/p/buying-weakness-on-the-nasdaq-100)
+- 7:45 PM: selling a TradingView indicator is allowed (invite-only script, Premium plan, no performance claims), but there is no public earnings data and the Lab has no proven edge to sell yet; estimate $0 for now. [TradingView vendor requirements](https://www.tradingview.com/support/solutions/43000549951-vendor-requirements/), [Finance Magnates](https://www.financemagnates.com/forex/tradingview-reverses-marketplace-exclusivity-for-paid-indicators-introduces-seat-pricing/)
+- 8:31 PM: IBS filter. RSI(3)<35 dips that closed near the day's low (IBS<0.2) beat plain dips on 46 Lab stocks over 10 years (+0.14 pts unseen per 1-day trade); dips that closed in the top half lost −1.28% in the Sep-Dec slump. Heavy date clustering, 6 variants. [arXiv 2306.12434](https://arxiv.org/abs/2306.12434v1)
+
+**Problems seen:**
+- Lab vault pushes failed again (6:29, 7:40, 8:31 PM): 403, kaydens-vault isn't in the Lab task's authorized repositories. Lab research stays only in the page database.
+- Lab engine skipped 2 of 3 runs because the database tool in those sessions couldn't save documents to files.
+- Watchdog (7:45 PM) flagged 3 problems: Probability board stale (now fixed by the 8:20 PM refresh), Daily Market Brief failed at 7:52 AM on a usage limit, and Jarvis Brain 3D stale since Oct 22. Ledger matches the broker; kill switch off.
+- Jarvis Brain 3D still not rebuilt: `graphify-out/build_brain_data.py` is still missing from the vault.
+- No scheduled-task, rule or script changes in this window; config/rules matches its snapshot.
 
 ## 17:41 ET
 
