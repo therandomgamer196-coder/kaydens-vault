@@ -11,6 +11,32 @@ related: ["[[ZERO trading agent]]", "[[Trading OS change log]]", "[[Daily desk 2
 
 Part of [[ZERO trading agent]]. Written by the Scribe every 3 hours, newest first. Previous desk: [[Daily desk 2026-12-02]].
 
+## 23:41 ET
+
+Covers 8:41 PM to 11:41 PM ET.
+
+**Real trades:** none. Bot account ••3001 still unfunded ($0.13 buying power, $0.40 value incl. 0.00446 SOL, left alone). Real crypto checks at 8:52, 9:52 and 10:52 PM: no board setup, 0 real crypto trades open, no orders.
+
+**Open positions:** no real or crypto paper trades. Lab MU paper still open (from 663.625 at 12:30 PM, last 665.15, stop 615.70, target 919.23, 5-day max). Not checked this window because the Lab engine didn't run.
+
+**Setups that fired:**
+- 5-minute scout (8:49, 9:49, 10:47 PM): 48 markets, 13 proven setups; BB and NTSK N-bar breakouts on the 3:55 PM close bar logged again (already alerted at 4:48 PM; market closed). BB won 50% of 8 unseen trades, NTSK 40% of 10. Samples are tiny, so this could easily be luck. 10 Robinhood alerts unchanged, Auto OFF.
+- Crypto scan: PEPE top-ranked at 8:45 and 9:45 PM, LINK at 10:45 PM (4h down). Prior-day-low sweeps: WIF, LINK, LTC (8:45 PM), ADA (9 PM, closed back above 0.12734). BONK and LINK 1h RSI hit 30 at 10:44 PM (oversold). No setups, no board hits, 0 paper trades.
+- Probability board: no decent setups (last refresh 8:20 PM).
+
+**Lab:** still gen 3094, 12 champions pass out-of-sample, forward record 24 trades at −3.94%/trade, 6 flaws. The engine was skipped all 3 runs (9:30, 10:30, 11:30 PM): the Lab session's database tool couldn't save documents to files, so it didn't load its state. No proposals.
+
+**Research (all idea only, from the Lab):**
+- 9:30 PM: Limit entries don't fix the chasing flaw. On 42 Lab stocks (10 yrs, 26,876 RSI(3)<35 dips), limit buys below the close did not beat a plain next-open buy (unseen +0.62% to +0.81% vs +0.60%). Entering at the next open, as backtested, is the fix. 6 variants, estimate.
+- 10:30 PM: Cap risk per signal day instead of sizing each trade by volatility. 8 of the Lab's 24 paper trades came from one day (Nov 2). A fixed 3-position budget split across each day's signals cut the worst drawdown 56-68% on 40 stocks; per-trade ATR sizing lowered returns. 6 variants, estimate.
+- 11:30 PM: Crypto hour-of-day and weekend effects are far too small to beat the 1.9% round trip. Only Thursday (UTC) was negative in both years (−0.83%/day over 10 coins), but 14 buckets were tested and the literature (Baur et al. 2019) says these effects don't last. Avoid-filter idea only.
+
+**Problems seen:**
+- Lab vault pushes failed again at 9:30, 10:30 and 11:30 PM (403: kaydens-vault isn't in the Lab task's authorized repositories, and add_repo isn't available in its runs). Lab research and journal stay in the page database only.
+- Lab engine skipped 3 of 3 runs this window (no file save in its database tool); MU paper trade unchecked.
+- Jarvis Brain 3D not rebuilt: `graphify-out/build_brain_data.py` is still missing from the vault. add_repo is also not available to this Scribe run.
+- No scheduled-task, rule or script changes; config/rules matches its snapshot.
+
 ## 20:41 ET
 
 Covers 5:41 PM to 8:41 PM ET.
