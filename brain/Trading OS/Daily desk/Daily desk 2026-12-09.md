@@ -3,7 +3,7 @@ tags: [trading, daily-desk]
 type: note
 created: 2026-12-09
 updated: 2026-12-09
-summary: Through 11:41 AM ET no real trades (bot account ••3001 unfunded, $0.13 buying power). Lab MU paper open and up ~+10.7% (734.78 vs entry 663.63). 5m scout BB/NTSK breakouts off the 12/8 close went unfilled (alerts only, Auto OFF); 9 proven 5m setups, none firing since. Crypto: BTC +7.2%, SOL +6.1%, ETH +5.8%, XRP +5.3% in 24h, no setups or board hits. Lab gen frozen at 3124 (engine skipped every run 6:30-11:30 AM), forward record unchanged (24 trades, −3.94%/trade). Research (idea only): crypto momentum vs fees, multiple-testing flaw, turn-of-the-month. Problems: Lab engine skips, Lab vault pushes 403, 3D brain builder still missing, Market Brief run still pending.
+summary: Through 2:41 PM ET no real trades (bot account ••3001 unfunded, $0.13 buying power). Lab paper open: MU (+9.1% at 723.97 vs 663.63) and a new FN RSI(3) dip bought at 330.75 (1:33 PM). Lab engine back after a morning of skips (gen 3124 → 3136, 12 champions, 136 markets); forward record unchanged (24 trades, −3.94%/trade). 5m scout fired PLTR (11:49 AM) and NAVN (1:52 PM) RSI(2) dips, alerts only, Auto OFF, n 10-12. Crypto: ETH top-ranked, no setups. Research (idea only): earnings reversals, entry slippage, next-open entry erases most of the champions' edge (+0.99% → +0.21%/trade, n=306). Problems: Lab vault pushes 403, 3D brain builder still missing, Market Brief run still pending.
 related: ["[[ZERO trading agent]]", "[[Trading OS change log]]", "[[Daily desk 2026-12-08]]"]
 ---
 
@@ -138,6 +138,43 @@ See [[ZERO trading agent]]. Covers 8:41 to 11:41 AM ET.
 - Lab Finviz discovery blocked (robots) at 9:29 AM.
 - Daily Market Brief (7:52 AM) run still shows as pending.
 - Jarvis Brain 3D not rebuilt: `graphify-out/build_brain_data.py` is still missing from the vault; add_repo is also unavailable to this Scribe run.
+- No scheduled-task, rule or script changes in this window; config/rules matches its snapshot.
+
+Not financial advice.
+
+## 14:41 ET
+
+See [[ZERO trading agent]]. Covers 11:41 AM to 2:41 PM ET.
+
+**Real trades:** none. Bot account ••3001 still unfunded ($0.13 buying power, $0.41 value incl. 0.00446 SOL, left alone). Stock auto-trader 11:50, 12:51 and 1:51 runs: no entries, no exits; NVDA sweep (126.54) not triggered (low 129.71), GOOGL sweep (286.74) not reclaimed (low 279.90, bid 282.25), GOOGL breakout 299.98 and MSFT breakout 545.18 far off; no fresh 4h EMA crosses. Real crypto trader 11:52, 12:52, 1:52: no board setup, no orders. Circuit breaker untripped.
+
+**Open positions:**
+- Real: none.
+- Lab paper: MU RSI(3) dip, entry 663.625 (12/8 12:30 PM), stop 615.70, target 919.23, max 5 days; last 723.97 (≈+9.1% unrealized before costs). MU reports earnings Dec 17, after the 5-day limit.
+- Lab paper (new): FN RSI(3) < 30 dip, bought 330.75 at 1:33 PM, stop 316.05, target 448.32; sell half at +1R, trail the rest 0.5×ATR, max 15 days. Last 329.33.
+- Crypto monitor: 0 paper trades open.
+
+**Closed trades:** none (real or paper).
+
+**Setups that fired:**
+- 5-minute scout 11:49 AM: PLTR 5m RSI(2) dip in an uptrend, buy near 187.69, stop 185.81 (−1.0%), half at 197.07. Won 30% of 10 unseen trades (tiny sample, could be luck).
+- 5-minute scout 1:52 PM: NAVN 5m RSI(2) dip in an uptrend (2 variants), buy near 33.92, stop 33.58 (−1.0%), half at 35.62. Won 33.3% of 12 unseen trades (tiny sample).
+- Both alerts only (Auto OFF), no trades. Proven 5m setups moved 9 → 8 → 11; Robinhood alerts rotated (+FRVO, +NAVN, +VKTX, +KRMN; −PLTR, −NAVN rsi<10), 10 managed alerts active.
+- Crypto scan 11:45 AM-1:45 PM: ETH top-ranked (4h mixed). One info sweep: PEPE took its 1h swing high (0.00000374) and closed back below. No setups, no board hits.
+- Probability board: last refresh 8:20 PM 12/8, no decent setups.
+
+**Lab:** the engine ran again at 1:33 PM (lab.py rebuilt by hand, state reseeded from the 30-genome hall) and at 2:33 PM: gen 3124 → 3136, 12 champions pass out-of-sample, 136 markets tested (113 discovered: mcap ≥ $2B, volume ≥ 1M). Forward record unchanged: 24 trades, 29.2% winners, −3.94%/trade, −$7.09 net. 5 flaws flagged. No proposals.
+
+**Research (all idea only):**
+- 2:33 PM: Next-open entry erases most of the champions' edge. Re-running this hour's 12 champions buying at the next day's open instead of the signal close cut unseen-data expectancy from +0.99% to +0.21% per trade after costs (n=306, 40.2% winners). This likely explains much of the negative forward record. (research U20261209T1433)
+- 1:33 PM: Entry slippage is where the Lab's forward edge dies: backtests buy at the signal close, paper trades at the next hourly run, and published reversal research finds most of the bounce is earned right after the open. (research U20261209T1333)
+- 12:30 PM: Short-term reversal is strongest around earnings (So & Wang, 1.08% gross over 3 days, long-short), but the newest out-of-sample check is slightly negative; practical point is an earnings-calendar check on Lab trades. (research U20261209T1230)
+
+**Problems seen:**
+- Lab vault pushes failed again at 12:30, 1:33 and 2:35 PM (git proxy 403; kaydens-vault not authorized for the Lab task, add_repo not offered). Its Ideas/research notes stay only in the page database.
+- Lab engine skipped at 12:30 PM (database tools couldn't save to disk); recovered at 1:33 PM.
+- Daily Market Brief (7:52 AM) run still shows as pending.
+- Jarvis Brain 3D not rebuilt: `graphify-out/build_brain_data.py` is still missing from the vault (only `build_brain_map.py` exists).
 - No scheduled-task, rule or script changes in this window; config/rules matches its snapshot.
 
 Not financial advice.
