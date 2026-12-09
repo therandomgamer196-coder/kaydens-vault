@@ -3,7 +3,7 @@ tags: [trading, daily-desk]
 type: note
 created: 2026-12-09
 updated: 2026-12-09
-summary: Through 8:41 AM ET no real trades (bot account ••3001 unfunded, $0.13 buying power). Lab MU paper still open (~+0.2%). 5m scout kept flagging BB and NTSK breakouts off the 12/8 close (alerts only, Auto OFF, n 8-10). Crypto: SOL/XRP prior-day-high and ETH/BTC 1h-high sweeps at 6 AM, no setups. Lab gen frozen at 3124 (engine skipped 6:30-8:30 AM), forward record unchanged (24 trades, −3.94%/trade). Research (idea only): VWAP filter, Kelly sizing, Adobe Stock AI images. Problems: Lab engine skips, Lab vault pushes 403 (9 times), 3D brain builder still missing, Market Brief pending/usage-limit.
+summary: Through 11:41 AM ET no real trades (bot account ••3001 unfunded, $0.13 buying power). Lab MU paper open and up ~+10.7% (734.78 vs entry 663.63). 5m scout BB/NTSK breakouts off the 12/8 close went unfilled (alerts only, Auto OFF); 9 proven 5m setups, none firing since. Crypto: BTC +7.2%, SOL +6.1%, ETH +5.8%, XRP +5.3% in 24h, no setups or board hits. Lab gen frozen at 3124 (engine skipped every run 6:30-11:30 AM), forward record unchanged (24 trades, −3.94%/trade). Research (idea only): crypto momentum vs fees, multiple-testing flaw, turn-of-the-month. Problems: Lab engine skips, Lab vault pushes 403, 3D brain builder still missing, Market Brief run still pending.
 related: ["[[ZERO trading agent]]", "[[Trading OS change log]]", "[[Daily desk 2026-12-08]]"]
 ---
 
@@ -103,6 +103,41 @@ Window: 2026-12-08 11:41 PM to 2026-12-09 2:41 AM ET.
 - Watchdog 11:45 PM flagged: Lab engine had skipped 4 of 5 hours (it ran again at 12:35, 1:34 and 2:40 AM, so this has recovered); Jarvis Brain 3D database not refreshed since 2026-10-22; Daily Market Brief failed on a usage limit (7:52 AM 12/8). Ledger matched the broker, kill switch off.
 - Lab Finviz discovery returns 0 names (page markup changed); fix described in research U20261209T0035.
 - Jarvis Brain 3D not rebuilt: `graphify-out/build_brain_data.py` is still missing from the vault (only `build_brain_map.py` exists), so its page database stays at 2026-10-22. add_repo is also not available to this Scribe run.
+- No scheduled-task, rule or script changes in this window; config/rules matches its snapshot.
+
+Not financial advice.
+
+## 11:41 ET
+
+See [[ZERO trading agent]]. Covers 8:41 to 11:41 AM ET.
+
+**Real trades:** none. Bot account ••3001 still unfunded ($0.13 buying power, $0.41 value incl. 0.00446 SOL, left alone). Stock auto-trader 9:50 and 10:50 runs: no entries, no exits; NVDA board sweep (126.54) not triggered, GOOGL sweep (286.74) needs a reclaim; 4h trends down on USO, GLD, NVDA, GOOGL, MSFT, PLTR the only bullish one. Real crypto trader 8:52, 9:52, 10:52: no board setup, no orders. Circuit breaker untripped.
+
+**Open positions:**
+- Real: none.
+- Lab paper: MU RSI(3) dip, entry 663.625 (12/8 12:30 PM), stop 615.70, target 919.23, max 5 days; last 734.78 at 11:30 AM (≈+10.7% unrealized, still open). One trade: could be luck.
+- Crypto monitor: 0 paper trades open.
+
+**Closed trades:** none (real or paper).
+
+**Setups that fired:**
+- 5-minute scout 8:49 AM: BB and NTSK N-bar breakouts from the 12/8 3:55 PM close (won 50% of 8 and 40% of 10 unseen trades; samples far too small). Auto OFF, alerts only, no trade. By 9:47 AM: 7 proven, 0 firing; 10:49 AM: 47 markets, 9 proven, 0 firing; Robinhood alerts rotated (+6 IONQ, RKLB, MOD, CHWY, NAVN, PLTR; −4 stale), 9 active.
+- Crypto scan 8:45-10:44 AM: ETH top-ranked (4h mixed). 24h moves: BTC +7.2%, SOL +6.1%, ETH +5.8%, XRP +5.3%. Info sweeps: LTC and DOGE swept 1h swing highs and closed back below (buy-side liquidity taken). No setups, no board hits.
+- Probability board: last refresh 8:20 PM 12/8, no decent setups.
+
+**Lab:** gen stays 3124 (engine skipped at 9:29, 10:30 and 11:30 AM: the Lab run can't save database documents to disk, so the engine and full state couldn't run). 12 champions pass out-of-sample; 117 markets tested. Forward record unchanged: 24 trades, −3.94%/trade (29.2% winners, −$7.09 net). No proposals.
+
+**Research (all idea only):**
+- 11:30 AM: Turn-of-the-month calendar edge (buy the day before month-end, sell day +3) has a long academic record but has largely faded in US ETFs over the past decade; worth one cheap Lab test on SPY/QQQ/IWM, never crypto. [Quantpedia](https://quantpedia.com/strategies/turn-of-the-month-in-equity-indexes), [Quantseeker](https://www.quantseeker.com/p/turn-of-the-month-strategies-do-they)
+- 10:30 AM: Flaw check, multiple testing. The Lab picks champions from ~280,000 tries, so luck alone should produce t-stats near 3-4.6; the best champion's unseen-data t is 1.5, which looks like noise. Proposal: gate champions on a deflated bar, not just "positive out-of-sample". [Bailey et al., Probability of Backtest Overfitting](https://escholarship.org/content/qt4w1110bb/qt4w1110bb.pdf), [Deflated Sharpe Ratio](https://papers.ssrn.com/abstract=2460551)
+- 9:29 AM: Crypto trend-following survives 0.15% costs in published tests, but Z.E.R.O pays 0.95% each way; only slow, rarely-traded crypto trend rules could work, 2-day breakouts likely cost-killed. [Han, Kang & Ryu (PDF)](https://acfr.aut.ac.nz/__data/assets/pdf_file/0009/918729/Time_Series_and_Cross_Sectional_Momentum_in_the_Cryptocurrency_Market_with_IA.pdf), [arXiv 2602.10785](https://arxiv.org/pdf/2602.10785v1)
+
+**Problems seen:**
+- Lab engine skipped every hourly run since 6:30 AM (gen frozen at 3124): the Lab task can't save database docs to disk. MU paper trade is being checked by hand meanwhile.
+- Lab vault pushes failed again at 9:29, 10:30 and 11:30 AM (kaydens-vault not authorized for the Lab task; add_repo unavailable in its runs). Its Ideas/research notes stay only in the page database.
+- Lab Finviz discovery blocked (robots) at 9:29 AM.
+- Daily Market Brief (7:52 AM) run still shows as pending.
+- Jarvis Brain 3D not rebuilt: `graphify-out/build_brain_data.py` is still missing from the vault; add_repo is also unavailable to this Scribe run.
 - No scheduled-task, rule or script changes in this window; config/rules matches its snapshot.
 
 Not financial advice.
